@@ -1,0 +1,52 @@
+<footer class="footer">
+  <div class="footer-top">
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/all-prints">All Prints</a></li>
+        <li><a [routerLink]="paths['JDM']">JDM Prints</a></li>
+        <li><a [routerLink]="paths['Off-Road']">Off-Road Prints</a></li>
+        <li><a [routerLink]="paths.Wheel">Wheel Prints</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>This build</h4>
+      <ul>
+        <li>Angular 21 standalone components</li>
+        <li>Typed catalogue with live filtering</li>
+        <li>Server-side rendering ready</li>
+        <li>Responsive from 320px up</li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Source</h4>
+      <ul>
+        <li><a href="https://github.com/omartarek70" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a routerLink="/all-prints">Live demo</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col footer-about">
+      <h4>About this demo</h4>
+      <p>
+        Apex Prints is a demo storefront built by Omar Tarek with Angular 21. The catalogue,
+        prices and artwork are sample content made for the project, not a real shop.
+      </p>
+      <p>
+        Artwork in the catalogue is original vector art generated for this build; the layout
+        and code are the portfolio piece.
+      </p>
+    </div>
+  </div>
+
+  <div class="footer-brand">
+    <span>OMAR TAREK</span>
+  </div>
+
+  <div class="footer-legal">
+    <span>© {{ year }} Omar Tarek · Demo project</span>
+  </div>
+</footer>

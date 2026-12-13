@@ -1,0 +1,23 @@
+<header class="collection-head">
+  <p class="collection-head__label">Collection</p>
+  <h1 class="collection-head__title">{{ title }}</h1>
+  <p class="collection-head__lede">{{ lede }}</p>
+</header>
+
+<section class="collection-body">
+  <div class="collection-body__bar">
+    <span>{{ products.length }} prints</span>
+    <a routerLink="/all-prints" class="collection-body__all">Browse all prints</a>
+  </div>
+
+  <ul class="grid">
+    <li class="card" *ngFor="let product of products" [class.card--wide]="product.shape === 'Landscape'">
+      <a class="card__frame" [class.card__frame--wide]="product.shape === 'Landscape'" href="#">
+        <img [src]="product.image" [alt]="product.title + ' art print'" loading="lazy" decoding="async" />
+      </a>
+      <h2 class="card__title">{{ product.title }}</h2>
+      <p class="card__meta">{{ product.style }} · {{ product.shape }}</p>
+      <p class="card__price">{{ price(product) }}</p>
+    </li>
+  </ul>
+</section>

@@ -1,0 +1,66 @@
+<div class="hero home-hero">
+  <div class="video-hero" #hero>
+    <div class="hero-art" role="img" aria-label="Framed automotive art prints on a studio wall"></div>
+    <div class="overlay"></div>
+
+    <div class="content">
+      <h1>Art Made to Live on Your Walls, Not Your Workbench.</h1>
+      <p>Automotive art prints for people who care how a room looks, not only what is in the garage.</p>
+      <a class="hero-btn" routerLink="/all-prints">Shop prints</a>
+    </div>
+  </div>
+</div>
+
+<section class="prints-section">
+  <div class="section-header">
+    <h2>Bestselling prints</h2>
+    <a routerLink="/all-prints" class="see-all-btn">See all prints</a>
+  </div>
+  <div class="prints-grid">
+    <a class="print-card" *ngFor="let product of bestsellers" [routerLink]="['/all-prints']">
+      <div class="print-frame" [class.print-frame--wide]="product.shape === 'Landscape'">
+        <img [src]="product.image" [alt]="product.title + ' art print'" loading="lazy" decoding="async" />
+      </div>
+      <h3 class="print-title">{{ product.title }}</h3>
+      <p class="print-price">{{ price(product) }}</p>
+    </a>
+  </div>
+</section>
+
+<section class="main-banner banner-home">
+  <div class="banner-overlay"></div>
+  <div class="banner-content">
+    <h2>Made for your space, inspired by car culture</h2>
+    <p>
+      Curated designs that hold their own in a living room, an office or a studio: clean
+      composition, one clear subject, and a palette that matches the room instead of fighting it.
+    </p>
+    <a routerLink="/all-prints" class="banner-btn">Browse the catalogue</a>
+  </div>
+</section>
+
+<section class="collection-section">
+  <div class="collection-overlay"></div>
+  <div class="collection-content">
+    <h2>Shop by collection</h2>
+    <div class="collection-btns">
+      <a *ngFor="let c of collections" [routerLink]="c.path" class="collection-btn">{{ c.label }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="prints-section recently-section">
+  <div class="section-header">
+    <h2>Recently added</h2>
+    <a routerLink="/all-prints" class="see-all-btn">See all prints</a>
+  </div>
+  <div class="prints-grid">
+    <a class="print-card" *ngFor="let product of recent" routerLink="/all-prints">
+      <div class="print-frame" [class.print-frame--wide]="product.shape === 'Landscape'">
+        <img [src]="product.image" [alt]="product.title + ' art print'" loading="lazy" decoding="async" />
+      </div>
+      <h3 class="print-title">{{ product.title }}</h3>
+      <p class="print-price">{{ price(product) }}</p>
+    </a>
+  </div>
+</section>

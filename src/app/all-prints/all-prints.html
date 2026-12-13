@@ -1,0 +1,145 @@
+<section class="hero">
+  <div class="hero__content">
+    <p class="hero__label">Shop</p>
+    <h1 class="hero__title">All Prints</h1>
+    <p class="hero__description">
+      Every print in the catalogue: JDM, off-road and wheel-focused designs, in photo, abstract
+      and mosaic styles.
+    </p>
+    <div class="hero__search">
+      <span class="hero__search-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+      </span>
+      <input
+        type="text"
+        class="hero__search-input"
+        placeholder="Search art prints.."
+        aria-label="Search art prints"
+        (input)="onSearchChange($any($event.target).value)"
+        [value]="searchQuery()"
+      />
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="filter-bar__left">
+    <span class="filter-bar__label">{{ filteredProducts().length }} prints</span>
+    <button
+      *ngFor="let category of categories"
+      class="filter-bar__cat-btn"
+      type="button"
+      [class.filter-bar__cat-btn--active]="activeFilters().category === category"
+      (click)="setCategory($any(category))"
+    >
+      {{ category }}
+    </button>
+  </div>
+  <div class="filter-bar__right">
+    <div class="filter-bar__dropdown">
+      <button class="filter-bar__dropdown-btn" type="button" (click)="toggleShape()">
+        {{ activeFilters().shape }} <span>Shape</span>
+      </button>
+      <div class="filter-bar__dropdown-menu" [class.open]="shapeOpen">
+        <button
+          *ngFor="let shape of shapes"
+          class="filter-bar__dropdown-item"
+          type="button"
+          [class.filter-bar__dropdown-item--active]="activeFilters().shape === shape"
+          (click)="setShape($any(shape))"
+        >
+          {{ shape }}
+        </button>
+      </div>
+    </div>
+    <div class="filter-bar__dropdown">
+      <button class="filter-bar__dropdown-btn" type="button" (click)="toggleColour()">
+        {{ activeFilters().colour }} <span>Colour</span>
+      </button>
+      <div class="filter-bar__dropdown-menu" [class.open]="colourOpen">
+        <button
+          *ngFor="let colour of colours"
+          class="filter-bar__dropdown-item"
+          type="button"
+          [class.filter-bar__dropdown-item--active]="activeFilters().colour === colour"
+          (click)="setColour(colour)"
+        >
+          {{ colour }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="product-grid">
+  <ng-container *ngIf="filteredProducts().length; else empty">
+    <div class="product-card" *ngFor="let product of filteredProducts()" [class.product-card--wide]="product.shape === 'Landscape'">
+      <div class="product-card__frame" [class.product-card__frame--wide]="product.shape === 'Landscape'">
+        <img
+          class="product-card__image"
+          [src]="product.image"
+          [alt]="product.title + ' art print'"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div class="product-card__info">
+        <h3 class="product-card__title">{{ product.title }}</h3>
+        <p class="product-card__price">{{ price(product) }}</p>
+      </div>
+    </div>
+  </ng-container>
+  <ng-template #empty>
+    <div class="product-grid__empty">
+      No prints match your filters.
+      <button type="button" class="product-grid__reset" (click)="reset()">Clear filters</button>
+    </div>
+  </ng-template>
+</div>
+
+<section class="seo-section">
+  <div class="seo-section__content">
+    <h2 class="seo-section__title">A typed catalogue behind a storefront</h2>
+    <p class="seo-section__text">
+      Every card on this page comes from one product model: title, price range, category,
+      colours, shape and style. Search reads the same fields the filters do, so a query for a
+      colour and a category filter narrow the grid together instead of replacing each other.
+    </p>
+    <p class="seo-section__text">
+      This is a front-end demo built with Angular 21: standalone components, signals for the
+      filter state, a computed result list, and no backend. The artwork is original vector art
+      generated for the project, and the catalogue is sample data.
+    </p>
+  </div>
+
+  <div class="seo-section__faq">
+    <div class="seo-section__faq-item" *ngFor="let faq of faqs; let i = index">
+      <button
+        class="seo-section__faq-question"
+        type="button"
+        (click)="toggleFaq(i)"
+        [attr.aria-expanded]="faq.open"
+      >
+        <span class="seo-section__faq-icon">{{ faq.open ? '−' : '+' }}</span>
+        {{ faq.question }}
+      </button>
+      <div class="seo-section__faq-answer" [class.seo-section__faq-answer--open]="faq.open">
+        <p>{{ faq.answer }}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="seo-section__related">
+    <h3 class="seo-section__related-title">Related searches</h3>
+    <div class="seo-section__related-tags">
+      <button class="seo-section__tag" type="button" *ngFor="let tag of relatedSearches" (click)="search(tag)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        {{ tag }}
+      </button>
+    </div>
+  </div>
+</section>

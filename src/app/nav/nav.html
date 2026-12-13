@@ -1,0 +1,40 @@
+<nav class="navbar" [attr.data-theme]="themeService.isNavLight() ? 'light' : 'dark'">
+  <div class="navbar__inner">
+    <a class="brand" routerLink="/home" (click)="close()">
+      <span class="brand__name">Omar Tarek</span>
+      <span class="brand__store">Apex Prints</span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="isOpen()"
+      aria-controls="site-nav"
+      [attr.aria-label]="isOpen() ? 'Close menu' : 'Open menu'"
+      (click)="toggle()"
+    >
+      <span></span><span></span><span></span>
+    </button>
+
+    <div class="navbar__menu" id="site-nav" [class.navbar__menu--open]="isOpen()">
+      <ul class="nav-links">
+        <li *ngFor="let link of links">
+          <a
+            [routerLink]="link.path"
+            routerLinkActive="active"
+            [attr.data-text]="link.text"
+            (click)="close()"
+            >{{ link.label }}</a
+          >
+        </li>
+      </ul>
+      <a class="cart-btn" routerLink="/all-prints" aria-label="Browse all prints" (click)="close()">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="10" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+          <circle cx="18" cy="20" r="1.4" fill="currentColor" stroke="none"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</nav>
