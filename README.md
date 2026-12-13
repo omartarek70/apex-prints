@@ -17,6 +17,9 @@ TypeScript, SCSS-free CSS, server-side rendering with prerendered static routes.
   shared `app-product-grid` component.
 - **Home** — bestsellers and recently added rows, collection links, and a hero that switches the
   fixed header between transparent and solid as it scrolls out of view.
+- **Hero video** — a 6-second, 1920-wide looping clip generated from the project's own artwork
+  (225 kB, muted, `preload="metadata"`), with a poster image for first paint, a still SVG layer
+  underneath, and the video hidden entirely under `prefers-reduced-motion`.
 
 ## Getting started
 
@@ -56,9 +59,9 @@ src/assets/art/             original SVG artwork generated for this project
 
 - **Sample content.** The catalogue, prices and artwork are made for this demo. Nothing is for
   sale, and there is no cart, checkout or account: this build covers the storefront.
-- **Artwork.** The 18 SVG files in `src/assets/art` are original vector art generated for this
-  project (framed-print mockups, hero and banner scenes, favicon). No stock or third-party
-  imagery is bundled.
+- **Artwork.** The SVG files in `src/assets/art` are original vector art generated for this
+  project (framed-print mockups, hero and banner scenes), and `hero.mp4` is rendered from that
+  same artwork. No stock or third-party imagery is bundled.
 - **Rendering.** The build prerenders all routes to static HTML, then hydrates on the client.
 
 ## License

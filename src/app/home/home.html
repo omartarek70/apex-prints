@@ -1,6 +1,19 @@
 <div class="hero home-hero">
   <div class="video-hero" #hero>
-    <div class="hero-art" role="img" aria-label="Framed automotive art prints on a studio wall"></div>
+    <div class="hero-art" aria-hidden="true"></div>
+    <video
+      class="hero-video"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+      poster="assets/art/hero-poster.jpg"
+      aria-hidden="true"
+      tabindex="-1"
+    >
+      <source src="assets/art/hero.mp4" type="video/mp4" />
+    </video>
     <div class="overlay"></div>
 
     <div class="content">
